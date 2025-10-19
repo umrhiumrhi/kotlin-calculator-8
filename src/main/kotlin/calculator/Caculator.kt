@@ -21,4 +21,11 @@ class Calculator {
         delimiterCandidateList.add(customDelimiter)
         return input.substring(endIndex + 2)
     }
+
+    private fun extractNumbers(input: String): List<Int> {
+        val numberList = input.split(splitPattern)
+            .filter { it.isNotEmpty() }
+            .map { it.toInt() }
+        return numberList
+    }
 }
