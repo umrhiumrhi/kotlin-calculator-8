@@ -6,6 +6,19 @@ class Calculator {
 
     fun calculate(input: String): Int {
         if (input.isBlank() || input.isEmpty()) return 0
-        return 0
+        return 0 // 임시 반환
+    }
+
+    private fun extractCustomDelimiter(input: String): String {
+        if (!input.startsWith("//")) return input
+
+        val endIndex = input.lastIndexOf("\\n")
+        if (endIndex == -1) throw IllegalArgumentException("커스텀 구분자를 지정하는 방식이 잘못되었습니다. (\\n누락)")
+
+        val customDelimiter = input.substring(2, endIndex)
+        if (customDelimiter.isEmpty()) throw IllegalArgumentException("커스텀 구분자가 비어있습니다.")
+
+        delimiterCandidateList.add(customDelimiter)
+        return input.substring(endIndex + 2)
     }
 }
