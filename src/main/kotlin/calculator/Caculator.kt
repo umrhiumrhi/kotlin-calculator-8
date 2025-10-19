@@ -28,4 +28,11 @@ class Calculator {
             .map { it.toInt() }
         return numberList
     }
+
+    private fun extractDelimiters(input: String): List<String> {
+        val delimiterList = splitPattern.findAll(input)
+            .map { it.value }
+            .toList()
+        return delimiterList
+    }
 }
