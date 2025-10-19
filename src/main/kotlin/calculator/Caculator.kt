@@ -6,7 +6,13 @@ class Calculator {
 
     fun calculate(input: String): Int {
         if (input.isBlank() || input.isEmpty()) return 0
-        return 0 // 임시 반환
+
+        val processedInput = extractCustomDelimiter(input)
+        val numbers = extractNumbers(processedInput)
+        val usedDelimiters = extractDelimiters(processedInput)
+
+        validate(numbers, usedDelimiters)
+        return numbers.sum()
     }
 
     private fun extractCustomDelimiter(input: String): String {
