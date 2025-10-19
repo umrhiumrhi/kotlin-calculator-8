@@ -35,4 +35,10 @@ class Calculator {
             .toList()
         return delimiterList
     }
+
+    private fun validate(numberList: List<Int>, delimiterList: List<String>) {
+        if (numberList.isEmpty() && delimiterList.isEmpty()) return
+        if (delimiterList.size + 1 != numberList.size) throw IllegalArgumentException("구분자의 입력이 잘못되었습니다.")
+        if (delimiterList.any { it !in delimiterCandidateList }) throw IllegalArgumentException("구분자로 사용될 수 없는 구분자가 사용되었습니다.")
+    }
 }
